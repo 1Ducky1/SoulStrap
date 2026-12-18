@@ -637,7 +637,7 @@
 <script>
 (() => {
   // Set this to your Worker's address after deploying it (see support/SETUP.md).
-  let SUPPORT_API = "";
+  let SUPPORT_API = "https://soulstrap-support.gavinenglish07.workers.dev";
   const override = new URLSearchParams(location.search).get("support");
   if (override) SUPPORT_API = override; // for local testing only
   SUPPORT_API = SUPPORT_API.replace(/\/+$/, "");
