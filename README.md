@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="screenshots/logo.png" width="96" alt="SoulStrap logo" />
+<img src="logo.png" width="96" alt="SoulStrap logo" />
 
 # SoulStrap
 
@@ -12,7 +12,7 @@ Pin or downgrade Roblox builds, save private servers, run several Roblox windows
 
 Made by **Soulinity**
 
-<img src="screenshots/launcher.png" width="640" alt="SoulStrap launcher" />
+<img src="launcher.png" width="640" alt="SoulStrap launcher" />
 
 </div>
 
@@ -30,7 +30,7 @@ Made by **Soulinity**
 
 **Requirements:** Windows 10 or 11 (64-bit). No admin rights and nothing else to install.
 
-<img src="screenshots/setup-options.png" width="560" alt="SoulStrap setup" />
+<img src="setup-options.png" width="560" alt="SoulStrap setup" />
 
 ## Features
 
@@ -61,10 +61,10 @@ Made by **Soulinity**
 - **Automatic updates:** when a new version is out, SoulStrap asks to update, restarts and carries on.
 
 <div align="center">
-<img src="screenshots/settings-home.png" width="49%" alt="Home" />
-<img src="screenshots/settings-versions.png" width="49%" alt="Versions" />
-<img src="screenshots/settings-accounts.png" width="49%" alt="Multi-instance" />
-<img src="screenshots/settings-mods.png" width="49%" alt="Mods" />
+<img src="settings-home.png" width="49%" alt="Home" />
+<img src="settings-versions.png" width="49%" alt="Versions" />
+<img src="settings-account.png" width="49%" alt="Account &amp; friends" />
+<img src="settings-mods.png" width="49%" alt="Mods" />
 </div>
 
 ## Updating
