@@ -238,6 +238,7 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .float { display: none; }
   }
+  @media (max-width: 600px) { .nav-actions .btn-ghost { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
@@ -261,6 +262,7 @@
     <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".35"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
   </defs>
 </svg>
@@ -275,6 +277,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-actions">
+    <a class="btn btn-ghost btn-sm" href="https://discord.gg/8gX7dQqHXb" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Discord</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/1Ducky1/SoulStrap" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
     <a class="btn btn-primary btn-sm" href="#download" data-download><svg><use href="#i-download"/></svg>Download</a>
     </div>
@@ -429,7 +432,7 @@
       <p>Free for Windows 10 and 11. One download, no admin rights, updates itself.</p>
       <div class="cta">
         <a class="btn btn-primary btn-lg" href="#download" data-download><svg><use href="#i-download"/></svg><span data-download-label>Download for Windows</span></a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/1Ducky1/SoulStrap" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>View on GitHub</a>
+        <a class="btn btn-ghost btn-lg" href="https://discord.gg/8gX7dQqHXb" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Join the Discord</a>
       </div>
     </div>
   </div>
@@ -441,6 +444,7 @@
       <span class="brand"><img src="logo.png" alt="">SoulStrap</span>
       <span>Made by <b style="color:var(--text)">Soulinity</b></span>
       <div class="foot-links">
+        <a href="https://discord.gg/8gX7dQqHXb" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/1Ducky1/SoulStrap/releases" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/1Ducky1/SoulStrap/issues" target="_blank" rel="noopener">Report a bug</a>
         <a href="https://github.com/1Ducky1/SoulStrap" target="_blank" rel="noopener">Source</a>
@@ -516,5 +520,348 @@
   const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
+<!-- ============ Support tickets widget ============ -->
+<style>
+  .sp-bubble {
+    position: fixed; right: 24px; bottom: 24px; z-index: 90; width: 60px; height: 60px; border-radius: 50%;
+    border: 0; cursor: pointer; color: #fff; background: var(--grad);
+    box-shadow: 0 14px 40px -10px rgba(192,72,224,.85), 0 0 0 1px rgba(255,255,255,.08) inset;
+    display: grid; place-items: center; transition: transform .2s ease;
+  }
+  .sp-bubble:hover { transform: translateY(-3px) scale(1.04); }
+  .sp-bubble svg { width: 26px; height: 26px; }
+  .sp-bubble .sp-dot { position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%; background: #22c55e; border: 2px solid var(--bg); display: none; }
+  .sp-bubble.unread .sp-dot { display: block; }
+  .sp-tip {
+    position: fixed; right: 96px; bottom: 36px; z-index: 89; background: var(--card-2); border: 1px solid var(--stroke-2);
+    padding: 8px 14px; border-radius: 12px; font-size: 13.5px; color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    animation: sp-in .4s ease both .8s; pointer-events: none;
+  }
+  .sp-panel {
+    position: fixed; right: 24px; bottom: 96px; z-index: 91; width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100vh - 130px));
+    background: #120e19; border: 1px solid var(--stroke-2); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(139,92,246,.12);
+    display: none; flex-direction: column; animation: sp-in .22s ease both;
+  }
+  .sp-panel.open { display: flex; }
+  @keyframes sp-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+  .sp-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px; background: linear-gradient(180deg, rgba(139,92,246,.22), transparent); border-bottom: 1px solid var(--stroke); }
+  .sp-head img { width: 36px; height: 36px; border-radius: 10px; }
+  .sp-head b { display: block; font-size: 15px; }
+  .sp-head small { color: var(--muted); font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+  .sp-head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  .sp-iconbtn { margin-left: auto; width: 32px; height: 32px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 18px; }
+  .sp-iconbtn:hover { background: rgba(255,255,255,.07); color: var(--text); }
+  .sp-iconbtn + .sp-iconbtn { margin-left: 0; }
+  .sp-body { flex: 1; overflow-y: auto; padding: 16px; }
+  .sp-body::-webkit-scrollbar { width: 8px; } .sp-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 8px; }
+  .sp-card { background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; padding: 14px; }
+  .sp-card h4 { font-size: 15px; margin-bottom: 4px; }
+  .sp-card p { color: var(--muted); font-size: 13.5px; }
+  .sp-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .sp-cat {
+    font: inherit; font-size: 13.5px; font-weight: 600; text-align: left; color: var(--text); cursor: pointer;
+    background: #2b2d31; border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .sp-cat:hover { filter: brightness(1.18); transform: translateY(-1px); }
+  .sp-cat.blurple { background: #5865f2; }
+  .sp-cat.red { background: #da373c; }
+  .sp-cat span { font-size: 16px; }
+  .sp-important { margin-top: 14px; border-radius: 14px; padding: 13px 14px; background: rgba(218,55,60,.1); border: 1px solid rgba(218,55,60,.35); font-size: 13px; color: var(--muted); }
+  .sp-important b.t { display: block; color: #fca5a5; font-size: 14px; margin-bottom: 4px; }
+  .sp-important strong { color: var(--text); }
+  .sp-list { margin-top: 14px; display: grid; gap: 8px; }
+  .sp-list h5 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+  .sp-ticket { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--stroke); cursor: pointer; text-align: left; font: inherit; color: var(--text); width: 100%; }
+  .sp-ticket:hover { border-color: rgba(139,92,246,.5); }
+  .sp-ticket .s { flex: 1; min-width: 0; }
+  .sp-ticket .s b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-ticket .s small { color: var(--dim); font-size: 12px; }
+  .sp-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(34,197,94,.15); color: #4ade80; }
+  .sp-pill.closed { background: rgba(255,255,255,.07); color: var(--dim); }
+  .sp-form { display: grid; gap: 12px; }
+  .sp-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(139,92,246,.16); color: #d8c7ff; justify-self: start; }
+  .sp-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+  .sp-form label small { font-weight: 400; color: var(--dim); }
+  .sp-form input, .sp-form textarea, .sp-compose textarea {
+    font: inherit; font-size: 14px; color: var(--text); background: #0d0a12; border: 1px solid var(--stroke-2); border-radius: 10px; padding: 10px 12px; outline: none; width: 100%; resize: vertical;
+  }
+  .sp-form input:focus, .sp-form textarea:focus, .sp-compose textarea:focus { border-color: rgba(139,92,246,.7); box-shadow: 0 0 0 3px rgba(139,92,246,.18); }
+  .sp-form textarea { min-height: 110px; }
+  .sp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .sp-error { color: #fca5a5; font-size: 13px; min-height: 18px; }
+  .sp-submit { width: 100%; }
+  .sp-msgs { display: flex; flex-direction: column; gap: 10px; }
+  .sp-msg { max-width: 84%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+  .sp-msg small { display: block; font-size: 11px; opacity: .7; margin-top: 4px; }
+  .sp-msg.you { align-self: flex-end; background: linear-gradient(135deg, #7c4ddb, #b23fc0); color: #fff; border-bottom-right-radius: 4px; }
+  .sp-msg.staff { align-self: flex-start; background: #23202b; border: 1px solid var(--stroke); border-bottom-left-radius: 4px; }
+  .sp-msg.staff .n { display: block; font-size: 12px; font-weight: 700; color: #c4a6ff; margin-bottom: 2px; }
+  .sp-msg.system { align-self: center; background: transparent; color: var(--dim); font-size: 12.5px; padding: 2px 8px; }
+  .sp-first { background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
+  .sp-first b { color: var(--text); }
+  .sp-compose { border-top: 1px solid var(--stroke); padding: 12px; display: flex; gap: 8px; align-items: flex-end; background: #100c16; }
+  .sp-compose textarea { min-height: 42px; max-height: 120px; resize: none; }
+  .sp-send { width: 42px; height: 42px; flex: none; border-radius: 12px; border: 0; cursor: pointer; background: var(--grad); color: #fff; display: grid; place-items: center; }
+  .sp-send:disabled { opacity: .5; cursor: default; }
+  .sp-send svg { width: 18px; height: 18px; }
+  .sp-foot { text-align: center; font-size: 12px; color: var(--dim); padding: 10px; border-top: 1px solid var(--stroke); }
+  .sp-foot a { color: #c4a6ff; }
+  .sp-linkbtn { background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; }
+  .sp-linkbtn:hover { color: var(--text); }
+  @media (max-width: 600px) { .sp-panel { right: 16px; bottom: 88px; } .sp-bubble { right: 16px; bottom: 16px; } .sp-tip { display: none; } }
+</style>
+
+<div class="sp-tip" id="sp-tip">Need help? Open a ticket</div>
+<button class="sp-bubble" id="sp-bubble" aria-label="Open support">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+  <i class="sp-dot"></i>
+</button>
+
+<div class="sp-panel" id="sp-panel" role="dialog" aria-label="SoulStrap support">
+  <div class="sp-head">
+    <button class="sp-iconbtn" id="sp-back" aria-label="Back" style="display:none;margin-left:0">‹</button>
+    <img src="logo.png" alt="">
+    <div><b>SoulStrap Support</b><small id="sp-status">Support desk</small></div>
+    <button class="sp-iconbtn" id="sp-close" aria-label="Close">✕</button>
+  </div>
+  <div class="sp-body" id="sp-body"></div>
+  <div class="sp-compose" id="sp-compose" style="display:none">
+    <textarea id="sp-input" rows="1" maxlength="1500" placeholder="Write a reply…"></textarea>
+    <button class="sp-send" id="sp-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button>
+  </div>
+  <div class="sp-foot" id="sp-foot">Prefer Discord? <a href="https://discord.gg/8gX7dQqHXb" target="_blank" rel="noopener">Join our server</a></div>
+</div>
+
+<script>
+(() => {
+  // Set this to your Worker's address after deploying it (see support/SETUP.md).
+  let SUPPORT_API = "";
+  const override = new URLSearchParams(location.search).get("support");
+  if (override) SUPPORT_API = override; // for local testing only
+  SUPPORT_API = SUPPORT_API.replace(/\/+$/, "");
+
+  const CATS = [
+    { id: "technical", label: "Technical Support", emoji: "🛠️", style: "blurple", detail: "What happens, and what did you expect?", extra: "Windows version and SoulStrap version" },
+    { id: "general", label: "General Questions", emoji: "💬", style: "", detail: "What would you like to know?", extra: "" },
+    { id: "install", label: "Install & Updates", emoji: "⬇️", style: "", detail: "Which step fails, and what does the message say?", extra: "Install folder and SoulStrap version" },
+    { id: "bug", label: "Bug Report", emoji: "🐞", style: "blurple", detail: "What went wrong? List the steps to make it happen again.", extra: "SoulStrap version and Roblox version (Versions page)" },
+    { id: "feature", label: "Feature Request", emoji: "💡", style: "", detail: "What should SoulStrap do, and why would it help you?", extra: "" },
+    { id: "other", label: "Other Inquiries", emoji: "👥", style: "red", detail: "How can we help?", extra: "" },
+  ];
+  const STORE = "soulstrap.support.tickets";
+  const $ = id => document.getElementById(id);
+  const panel = $("sp-panel"), body = $("sp-body"), bubble = $("sp-bubble"), compose = $("sp-compose"), input = $("sp-input"), sendBtn = $("sp-send"), backBtn = $("sp-back");
+  let view = "home", current = null, poll = null, lastCount = 0;
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
+  const save = list => localStorage.setItem(STORE, JSON.stringify(list.slice(0, 10)));
+  const catOf = id => CATS.find(c => c.id === id) || CATS[0];
+  const time = iso => new Date(iso).toLocaleString([], { hour: "2-digit", minute: "2-digit", month: "short", day: "numeric" });
+
+  async function api(method, path, data) {
+    if (!SUPPORT_API) throw new Error("Website tickets aren't switched on yet. Please ask in our Discord for now.");
+    let res;
+    try {
+      res = await fetch(SUPPORT_API + path, { method, headers: data ? { "Content-Type": "application/json" } : {}, body: data ? JSON.stringify(data) : undefined });
+    } catch {
+      throw new Error("Can't reach support right now. Check your internet, or ask in our Discord.");
+    }
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
+    return json;
+  }
+
+  function open() { panel.classList.add("open"); $("sp-tip")?.remove(); bubble.classList.remove("unread"); if (view === "home") showHome(); }
+  function close() { panel.classList.remove("open"); stopPoll(); }
+  bubble.addEventListener("click", () => panel.classList.contains("open") ? close() : open());
+  $("sp-close").addEventListener("click", close);
+  backBtn.addEventListener("click", showHome);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) close(); });
+
+  function setChrome(v, status) {
+    view = v;
+    backBtn.style.display = v === "home" ? "none" : "grid";
+    compose.style.display = "none";
+    $("sp-status").textContent = status;
+    body.replaceChildren();
+    body.scrollTop = 0;
+  }
+
+  // ---------- Home: categories + your tickets ----------
+  function showHome() {
+    stopPoll(); current = null;
+    setChrome("home", "Support desk");
+    const intro = el("div", "sp-card");
+    intro.append(el("h4", null, "SoulStrap Support Desk"), el("p", null, "Select the category that fits your problem. Our team replies here and in our Discord."));
+    const cats = el("div", "sp-cats");
+    for (const c of CATS) {
+      const b = el("button", `sp-cat ${c.style}`);
+      b.append(el("span", null, c.emoji), document.createTextNode(c.label));
+      b.addEventListener("click", () => showForm(c));
+      cats.append(b);
+    }
+    intro.append(cats);
+
+    const important = el("div", "sp-important");
+    important.innerHTML = '<b class="t">🚨 Important</b>Tickets opened in the <strong>wrong category</strong> or with missing information may be closed without notice. Please <strong>pick the right category</strong> and fill in every field.';
+    body.append(intro, important);
+
+    const tickets = load();
+    if (tickets.length) {
+      const list = el("div", "sp-list");
+      list.append(el("h5", null, "Your tickets"));
+      for (const t of tickets) {
+        const row = el("button", "sp-ticket");
+        const s = el("div", "s");
+        s.append(el("b", null, `${catOf(t.category).emoji} ${t.subject}`), el("small", null, `Ticket ${t.id} · ${time(t.created)}`));
+        row.append(s, el("span", `sp-pill ${t.status === "closed" ? "closed" : ""}`, t.status === "closed" ? "Closed" : "Open"));
+        row.addEventListener("click", () => showTicket(t));
+        list.append(row);
+      }
+      body.append(list);
+    }
+  }
+
+  // ---------- New ticket form ----------
+  function showForm(cat) {
+    setChrome("form", cat.label);
+    const form = el("form", "sp-form");
+    form.noValidate = true;
+    form.append(el("span", "sp-chip", `${cat.emoji} ${cat.label}`));
+    const field = (label, name, opts = {}) => {
+      const l = el("label");
+      const t = el("span", null, label);
+      if (opts.hint) { t.append(" "); t.append(el("small", null, opts.hint)); }
+      const i = el(opts.area ? "textarea" : "input");
+      i.name = name; i.maxLength = opts.max || 100; if (opts.placeholder) i.placeholder = opts.placeholder;
+      l.append(t, i);
+      return l;
+    };
+    form.append(
+      field("Your name", "name", { max: 40, placeholder: "What should we call you?" }),
+      field("Discord username", "discord", { max: 40, hint: "(optional)", placeholder: "So we can find you in our server" }),
+      field("Subject", "subject", { max: 100, placeholder: "Short summary" }),
+      field("Details", "message", { area: true, max: 2000, placeholder: cat.detail }),
+    );
+    if (cat.extra) form.append(field(cat.extra, "extra", { max: 200, placeholder: "e.g. Windows 11, v100.002.01" }));
+    const hp = el("input", "sp-hp"); hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true");
+    const err = el("div", "sp-error");
+    const submit = el("button", "btn btn-primary sp-submit", "Open ticket");
+    submit.type = "submit";
+    form.append(hp, err, submit);
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if ((data.name || "").trim().length < 2) return (err.textContent = "Enter your name.");
+      if ((data.subject || "").trim().length < 4) return (err.textContent = "Add a short subject.");
+      if ((data.message || "").trim().length < 20) return (err.textContent = "Add a bit more detail (at least 20 characters).");
+      err.textContent = ""; submit.disabled = true; submit.textContent = "Opening…";
+      try {
+        const r = await api("POST", "/tickets", { ...data, category: cat.id });
+        const t = { id: r.id, token: r.token, category: cat.id, subject: data.subject.trim(), created: new Date().toISOString(), status: "open", seen: 0 };
+        save([t, ...load()]);
+        showTicket(t, data.message.trim());
+      } catch (ex) {
+        err.textContent = ex.message; submit.disabled = false; submit.textContent = "Open ticket";
+      }
+    });
+    body.append(form);
+    form.querySelector("input").focus();
+  }
+
+  // ---------- Ticket conversation ----------
+  function showTicket(t, firstMessage) {
+    current = t; lastCount = -1;
+    setChrome("ticket", `Ticket ${t.id}`);
+    const first = el("div", "sp-first");
+    first.append(el("b", null, `${catOf(t.category).emoji} ${t.subject}`));
+    first.append(el("div", null, firstMessage ? "Ticket opened. Our team has been notified and will reply here; keep this page or come back any time." : "Opened " + time(t.created)));
+    const msgs = el("div", "sp-msgs"); msgs.id = "sp-msgs";
+    body.append(first, el("div", null), msgs);
+    msgs.style.marginTop = "12px";
+    refresh();
+    stopPoll();
+    poll = setInterval(refresh, 6000);
+  }
+
+  async function refresh() {
+    const t = current; if (!t) return;
+    try {
+      const r = await api("GET", `/tickets/${t.id}?token=${encodeURIComponent(t.token)}`);
+      if (current !== t) return;
+      updateStored(t.id, { status: r.status, seen: r.messages.filter(m => m.from === "staff").length });
+      $("sp-status").textContent = `Ticket ${t.id} · ${r.status === "closed" ? "Closed" : "Open"}`;
+      compose.style.display = r.status === "open" ? "flex" : "none";
+      if (r.messages.length === lastCount) return;
+      lastCount = r.messages.length;
+      const box = $("sp-msgs"); if (!box) return;
+      const atBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+      box.replaceChildren();
+      if (!r.messages.length) box.append(el("div", "sp-msg system", "Waiting for a reply from support…"));
+      for (const m of r.messages) {
+        const b = el("div", `sp-msg ${m.from}`);
+        if (m.from === "staff") b.append(el("span", "n", m.name));
+        b.append(document.createTextNode(m.text));
+        if (m.from !== "system") b.append(el("small", null, time(m.time)));
+        box.append(b);
+      }
+      if (r.status === "closed") {
+        const again = el("button", "sp-linkbtn", "Need more help? Open a new ticket");
+        again.addEventListener("click", showHome);
+        const wrap = el("div", "sp-msg system"); wrap.append(again); box.append(wrap);
+        stopPoll();
+      } else if (r.messages.length) {
+        const closeBtn = el("button", "sp-linkbtn", "Problem solved? Close this ticket");
+        closeBtn.addEventListener("click", async () => {
+          if (!confirm("Close this ticket?")) return;
+          try { await api("POST", `/tickets/${t.id}/close`, { token: t.token }); lastCount = -1; refresh(); } catch (ex) { alert(ex.message); }
+        });
+        const wrap = el("div", "sp-msg system"); wrap.append(closeBtn); box.append(wrap);
+      }
+      if (atBottom || lastCount <= 2) body.scrollTop = body.scrollHeight;
+    } catch (ex) {
+      if (/not found/i.test(ex.message)) { save(load().filter(x => x.id !== t.id)); showHome(); return; }
+      $("sp-status").textContent = "Reconnecting…";
+    }
+  }
+
+  async function send() {
+    const text = input.value.trim();
+    if (!text || !current) return;
+    sendBtn.disabled = true;
+    try {
+      await api("POST", `/tickets/${current.id}/messages`, { token: current.token, text });
+      input.value = ""; input.style.height = "";
+      lastCount = -1; await refresh();
+      body.scrollTop = body.scrollHeight;
+    } catch (ex) { alert(ex.message); }
+    finally { sendBtn.disabled = false; input.focus(); }
+  }
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+  input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px"; });
+
+  function updateStored(id, patch) { save(load().map(x => x.id === id ? { ...x, ...patch } : x)); }
+  function stopPoll() { if (poll) clearInterval(poll); poll = null; }
+
+  // On page load: light up the bubble if support replied to an open ticket.
+  (async () => {
+    if (!SUPPORT_API) return;
+    for (const t of load().filter(x => x.status !== "closed").slice(0, 3)) {
+      try {
+        const r = await api("GET", `/tickets/${t.id}?token=${encodeURIComponent(t.token)}`);
+        const staff = r.messages.filter(m => m.from === "staff").length;
+        updateStored(t.id, { status: r.status });
+        if (staff > (t.seen || 0)) bubble.classList.add("unread");
+      } catch { /* ignore */ }
+    }
+  })();
+})();
+</script>
+<!-- ============ /Support tickets widget ============ -->
 </body>
 </html>
